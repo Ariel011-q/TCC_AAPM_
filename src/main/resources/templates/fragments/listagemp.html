@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listagem - Escola</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!--
+    Fragment "listagem" — referenciado em card_pessoa.html via:
+    th:replace="~{fragments/listagem :: listagem}"
+
+    Este arquivo deve estar em:
+    src/main/resources/templates/fragments/listagem.html
+-->
+<div class="table-container" th:fragment="listagemp">
+    <table>
+        <thead>
+        <tr>
+            <th>Descrição</th>
+            <th>Localização</th>
+            <th>Valor</th>
+            <th>Quantidade</th>
+            <th>Ações</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="p : ${produtos}">
+            <td th:text="${p.descricao}"></td>
+            <td th:text="${p.localizacao}"></td>
+            <td th:text="${p.valor}"></td>
+            <td th:text="${p.quantidade}"></td>
+
+            <td>
+                <a th:href="@{/produto/editar/{id}(id=${p.id})}" class="btn">Editar</a>
+                <form th:action="@{/produto/excluir/{id}(id=${p.id})}" method="post" style="display:inline" onsubmit="return confirm('Excluir este produto?');">
+                    <button type="submit" class="btn btn-cancel">Excluir</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

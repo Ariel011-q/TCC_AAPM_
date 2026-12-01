@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Estoque</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estoque.css">
+</head>
+<body>
+
+<header>
+    <div class="nav">
+
+        <a href="home.html">
+            <img src="image.png" class="logo">
+        </a>
+
+        <div class="menu">
+            <a href="/home.html">Home</a>
+            <a href="/card_pessoa.html">Finanças</a>
+            <a href="/estoque.html">Estoque</a>
+        </div>
+
+        <a href="#" class="logout" onclick="logout()">Sair</a>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- FORM -->
+    <div class="box">
+        <h2>Registrar Estoque</h2>
+
+        <label>Item</label>
+        <input type="text" id="item">
+
+        <label>Quantidade</label>
+        <input type="number" id="quantidade">
+
+        <label>Localização</label>
+        <input type="text" id="localizacao">
+
+        <label>Valor</label>
+        <input type="text" id="Valor">
+
+        <label>Foto (Opcional)</label>
+        <input type="file" id="foto" accept="image/*">
+
+
+
+        <button onclick="adicionarEstoque()">Adicionar</button>
+    </div>
+
+    <!-- LISTA -->
+    <div class="lista-box">
+        <h2>Itens em Estoque</h2>
+        <ul id="listaEstoque"></ul>
+    </div>
+</div>
+<ul id="listaEstoque"></ul>
+
+<div id="paginacao"></div><br>
+
+<footer>
+    <p>Copyright 2026 © Todos os direitos reservados.</p>
+</footer>
+
+<script src="estoque.js"></script>
+</body>
+</html>

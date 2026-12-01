@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:http="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AAPM</title>
+    <link rel="stylesheet" href="/financas.css">
+</head>
+<body>
+<div  >
+    <header th:fragment="menu">
+        <div class="nav">
+
+            <a class="legacy-senai-brand" th:href="@{/Home/home}" href="/Home/home" aria-label="SENAI - Início"><img th:src="@{/img/logo.png}" src="/img/logo.png" alt="SENAI" width="106" height="28"></a>
+
+            <div class="header">
+                <nav>
+                    <a href="/Home/home">Home</a>
+                    <a href="/pessoa/cadastro">Pessoa</a>
+                    <a href="/produto/cadastro">Produto</a>
+                    <a href="/movimentacao/cadastro">Movimentação</a>
+                    <a href="/" class="logout" >Sair</a>
+                </nav>
+
+            </div>
+        </div>
+    </header>
+</div>
+<footer>
+    <p>Copyright 2026 © Todos os direitos reservados.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+<section xmlns:th="http://www.thymeleaf.org" th:fragment="painel" class="financeiro-painel">
+<h2>Resumo financeiro</h2><p>Vendas e reposições registradas · todos os períodos</p>
+<div class="financeiro-grid"><div>Entradas<strong th:text="${'R$ ' + #numbers.formatDecimal(entradasFinanceiras,1,'POINT',2,'COMMA')}"></strong></div><div>Saídas<strong th:text="${'R$ ' + #numbers.formatDecimal(saidasFinanceiras,1,'POINT',2,'COMMA')}"></strong></div><div>Saldo<strong th:text="${'R$ ' + #numbers.formatDecimal(saldoFinanceiro,1,'POINT',2,'COMMA')}"></strong></div></div>
+<h3>Entradas e saídas</h3><div>Entradas · vendas</div><div class="financeiro-trilho"><div class="financeiro-entrada" th:style="${'width:'+barraEntrada+'%'}"></div></div><div>Saídas · reposições</div><div class="financeiro-trilho"><div class="financeiro-saida" th:style="${'width:'+barraSaida+'%'}"></div></div></section>

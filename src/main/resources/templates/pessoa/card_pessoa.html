@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#241d26">
+    <title>Pessoas | IANES AAPM</title>
+    <link rel="icon" th:href="@{/favicon-senai.png}" href="/favicon-senai.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/home-layout-v7.css}" href="/home-layout-v7.css">
+    <link rel="stylesheet" th:href="@{/gestao-layout-v7.css}" href="/gestao-layout-v7.css">
+    <script th:src="@{/js/pessoas.js}" src="/js/pessoas.js" defer></script>
+</head>
+<body class="management-page people-page">
+<header class="app-header"><div class="header-inner">
+    <a class="brand-link" th:href="@{/Home/home}" href="/Home/home" aria-label="IANES AAPM - Página inicial"><span class="brand-logo"><img th:src="@{/img/logo.png}" src="/img/logo.png" alt="SENAI" width="104" height="27"></span><span class="brand-words">IANES <strong>AAPM</strong><small>GESTÃO ESCOLAR</small></span></a>
+    <nav class="main-nav" aria-label="Navegação principal">
+        <a th:href="@{/Home/home}" href="/Home/home">Visão geral</a>
+        <a class="active" aria-current="page" th:href="@{/pessoa/cadastro}" href="/pessoa/cadastro">Pessoas</a>
+        <a  th:href="@{/produto/cadastro}" href="/produto/cadastro">Produtos</a>
+        <a th:href="@{/movimentacao/cadastro}" href="/movimentacao/cadastro">Movimentações</a>
+    </nav>
+    <a class="logout-link" th:href="@{/}" href="/">Sair <span aria-hidden="true">↗</span></a>
+</div></header>
+<main class="app-main members-main">
+    <div class="page-path"><span class="path-dot"></span> ÁREA ADMINISTRATIVA <span class="path-slash">/</span> PESSOAS</div>
+    <section class="page-title-panel" aria-labelledby="title-pessoas">
+        <div class="page-title-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19v-2a5.5 5.5 0 0 1 11 0v2M16 6a3 3 0 0 1 0 6m1 3a4.5 4.5 0 0 1 3.5 4"/></svg></div>
+        <div class="page-title-copy"><span class="eyebrow section-eyebrow">CADASTRO & CONTROLE</span><h1 id="title-pessoas">Gestão de pessoas<span class="red-dot">.</span></h1><p>Organize os membros da AAPM em um só lugar.</p></div>
+        <span class="page-title-pill">MÓDULO 01 <span aria-hidden="true">↗</span></span>
+    </section>
+    <div class="category-legend" aria-label="Categorias de pessoas">
+        <span class="legend-title">IDENTIFICAÇÃO POR CATEGORIA</span>
+        <span class="legend-chip legend-aluno"><i></i> Alunos</span>
+        <span class="legend-chip legend-professor"><i></i> Professores</span>
+        <span class="legend-chip legend-funcionario"><i></i> Funcionários</span>
+    </div>
+    <div th:if="${mensagem}" class="notice notice-success" role="status"><span aria-hidden="true">✓</span><span th:text="${mensagem}">Operação realizada com sucesso.</span></div>
+    <div th:if="${erro}" class="notice notice-error" role="alert"><span aria-hidden="true">!</span><span th:text="${erro}">Não foi possível excluir.</span></div>
+    <div class="people-layout">
+        <section class="panel form-card" aria-labelledby="form-title">
+            <div class="panel-heading"><span class="panel-icon" th:text="${pessoa.id != null ? '✎' : '+'}">+</span><div>
+                <span class="panel-label" th:text="${pessoa.id != null ? 'EDITANDO CADASTRO' : 'NOVO REGISTRO'}">NOVO REGISTRO</span>
+                <h2 id="form-title" th:text="${pessoa.id != null ? 'Editar membro' : 'Cadastrar membro'}">Cadastrar membro</h2>
+                <p th:text="${pessoa.id != null ? 'Atualize os dados e salve as alterações.' : 'Preencha os dados para adicionar à lista.'}">Preencha os dados para adicionar à lista.</p>
+            </div></div>
+            <form id="form-cadastro" th:action="@{/pessoa/salvar}" th:object="${pessoa}" method="post">
+                <input type="hidden" th:field="*{id}">
+                <div class="form-field"><label for="tipo">Tipo de pessoa <span>*</span></label><select id="tipo" th:field="*{tipo}" required>
+                    <option value="">Selecione uma categoria</option>
+                    <option th:each="tipo : ${T(com.ianes.ianes.enums.EnumTipo).values()}" th:value="${tipo}" th:text="${tipo == T(com.ianes.ianes.enums.EnumTipo).FUNCIONARIO ? 'FUNCIONÁRIO' : tipo}">ALUNO</option>
+                </select><small class="field-validation" th:if="${#fields.hasErrors('tipo')}" th:errors="*{tipo}"></small></div>
+                <div class="form-field"><label for="nome">Nome completo <span>*</span></label><input type="text" id="nome" th:field="*{nome}" autocomplete="name" maxlength="200" placeholder="Nome do membro" required><small class="field-validation" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></small></div>
+                <div class="form-field"><label for="turma">Turma ou setor <span class="optional">OPCIONAL</span></label><input type="text" id="turma" th:field="*{turma}" maxlength="80" placeholder="Ex.: 3º DS / Administrativo"></div>
+                <div class="form-field"><label for="email">E-mail <span>*</span></label><input type="email" id="email" th:field="*{email}" autocomplete="email" maxlength="200" placeholder="nome@exemplo.com" required><small class="field-validation" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></small></div>
+                <div class="form-field"><label for="cpf">CPF <span>*</span></label><input type="text" id="cpf" th:field="*{cpf}" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00" required></div>
+                <div class="form-field"><label for="data">Data de nascimento <span class="optional">OPCIONAL</span></label><input type="date" id="data" th:field="*{data_nasc}"></div>
+                <button type="submit" class="primary-button"><span th:text="${pessoa.id != null ? 'Salvar alterações' : 'Cadastrar membro'}">Cadastrar membro</span><span aria-hidden="true">↗</span></button>
+                <a th:if="${pessoa.id != null}" class="cancel-edit" th:href="@{/pessoa/cadastro}" href="/pessoa/cadastro">Cancelar edição</a>
+                <p class="form-hint">Os campos marcados com * são obrigatórios.</p>
+            </form>
+        </section>
+        <section class="panel list-card" aria-labelledby="people-list-title">
+            <div class="list-card-heading"><div><span class="panel-label">REGISTROS CADASTRADOS</span><h2 id="people-list-title">Membros da associação</h2><p>Consulte, edite e organize os cadastros.</p></div><span class="total-count" id="totalPessoas" aria-live="polite" th:text="|${#lists.size(pessoas)} membro(s)|">0 membro(s)</span></div>
+            <div class="search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><label class="sr-only" for="pesquisaPessoas">Buscar membros</label><input id="pesquisaPessoas" type="search" placeholder="Buscar por nome, e-mail, CPF ou turma..."></div>
+            <div class="category-filters" role="group" aria-label="Filtrar membros por categoria">
+                <span class="filter-label">FILTRAR POR</span>
+                <button type="button" class="filter-button" data-filter="TODOS" aria-pressed="true">Todos</button>
+                <button type="button" class="filter-button filter-aluno" data-filter="ALUNO" aria-pressed="false"><span class="filter-dot" aria-hidden="true"></span>Alunos</button>
+                <button type="button" class="filter-button filter-professor" data-filter="PROFESSOR" aria-pressed="false"><span class="filter-dot" aria-hidden="true"></span>Professores</button>
+                <button type="button" class="filter-button filter-funcionario" data-filter="FUNCIONARIO" aria-pressed="false"><span class="filter-dot" aria-hidden="true"></span>Funcionários</button>
+            </div>
+            <div class="data-table-wrap"><table class="people-table"><thead><tr><th scope="col">MEMBRO</th><th scope="col">TURMA / SETOR</th><th scope="col">CPF</th><th scope="col">CATEGORIA</th><th scope="col">AÇÕES</th></tr></thead>
+                <tbody id="tabelaPessoas">
+                    <tr th:each="p : ${pessoas}" class="person-row" th:attr="data-categoria=${p.tipo != null ? p.tipo.name() : 'DESCONHECIDO'}" th:classappend="${pessoa.id != null and p.id == pessoa.id ? ' selected-row' : ''}">
+                        <td><span class="person-name" th:text="${p.nome}">Nome do membro</span><span class="person-email" th:text="${p.email}">E-mail</span></td>
+                        <td class="cell-muted" th:text="${#strings.isEmpty(p.turma) ? '—' : p.turma}">—</td>
+                        <td class="cell-muted" th:text="${#strings.isEmpty(p.cpf) ? '—' : p.cpf}">—</td>
+                        <td><span class="type-badge" th:classappend="${p.tipo != null ? 'type-' + #strings.toLowerCase(p.tipo.name()) : 'type-desconhecido'}" th:text="${p.tipo == T(com.ianes.ianes.enums.EnumTipo).FUNCIONARIO ? 'FUNCIONÁRIO' : p.tipo}">ALUNO</span></td>
+                        <td><div class="table-actions">
+                            <a class="edit-link" th:href="@{/pessoa/editar/{id}(id=${p.id})}" href="#" aria-label="Editar membro">Editar</a>
+                            <form class="delete-form" th:action="@{/pessoa/excluir/{id}(id=${p.id})}" method="post" onsubmit="return confirm('Deseja realmente excluir este membro?');"><button class="delete-link" type="submit">Excluir</button></form>
+                        </div></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(pessoas)}" class="empty-table-row"><td colspan="5"><div class="table-empty"><span class="table-empty-icon" aria-hidden="true">◎</span><strong>Nenhum membro cadastrado</strong><p>Cadastre o primeiro membro pelo formulário.</p></div></td></tr>
+                </tbody>
+            </table></div>
+            <p class="search-empty" id="semResultados" hidden>Nenhum membro encontrado para os filtros selecionados.</p>
+            <div class="list-footer"><span>MEMBROS · IANES AAPM</span><span>CONSULTA E EDIÇÃO</span></div>
+        </section>
+    </div>
+</main>
+<footer class="site-footer" aria-label="Rodapé institucional">
+    <div class="footer-identity"><strong>IANES AAPM</strong><span>© 2026 · Todos os direitos reservados.</span></div>
+    <p class="footer-message">Gestão responsável, organização e compromisso com a comunidade escolar.</p>
+</footer>
+</body>
+</html>

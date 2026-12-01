@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Finanças</title>
+    <link rel="stylesheet" href="/financas.css">
+</head>
+
+<body>
+
+<header>
+    <div class="nav">
+
+        <!-- LOGO -->
+        <a rel="stylesheet" href="home.html">
+            <img src="image.png" class="logo">
+        </a>
+
+        <div class="menu">
+            <nav>
+                <a href="home.html">Home</a>
+                <a href="/pessoa/cadastro">Finanças</a>
+                <a href="estoque.html">Estoque</a>
+            </nav>
+        </div>
+
+        <!-- SAIR -->
+        <a href="#" class="logout" onclick="logout()">Sair</a>
+
+    </div>
+</header>
+
+<!-- MENSAGEM DE FEEDBACK (flash attribute)
+<div th:if="${mensagem}" class="alert alert-success">
+    <p th:text="${mensagem}"></p>
+</div> -->
+
+<!-- PESSOAS -->
+<section id="pessoas">
+
+    <h2>Cadastrar Membro AAPM</h2>
+
+    <div class="blocos">
+
+        <!-- FORM -->
+        <div class="box">
+            <form id="form-cadastro" th:action="@{/pessoa/salvar}" th:object="${pessoa}" method="post">
+
+                <div class="form-group">
+                    <label>Tipo de Pessoa</label>
+                    <select id="tipo" required th:field="*{tipo}">
+                        <option th:each="tipo : ${T(com.ianes.ianes.enums.EnumTipo).values()}"
+                                th:value="${tipo}"
+                                th:text="${tipo}">
+                        </option>
+                    </select>
+                </div>
+
+                <label>Nome</label>
+                <input type="text" id="nome" required th:field="*{nome}">
+
+                <label>Turma</label>
+                <input type="text" id="turma" required th:field="*{turma}">
+
+                <label>Email</label>
+                <input type="email" id="email" required th:field="*{email}">
+
+                <label>CPF</label>
+                <input type="text" id="cpf" required th:field="*{cpf}">
+
+                <label>Data</label>
+                <input type="date" id="data" th:field="*{data_nasc}">
+
+                <button type="submit">Salvar</button>
+
+            </form>
+        </div>
+
+        <!-- LISTAGEM -->
+        <!--
+            CORREÇÃO: th:replace aponta para o fragment correto.
+            O Thymeleaf resolve templates a partir de /templates/,
+            portanto o path deve ser "fragments/listagem" (sem .html
+            e sem barra inicial) seguido do nome do fragment.
+
+            O atributo "pessoas" agora é sempre populado pelo controller
+            tanto no GET /cadastro quanto no POST /salvar (erro de validação),
+            garantindo que a tabela sempre renderize com dados.
+        -->
+        <div class="lista-box">
+            <div th:replace="~{fragments/listagem :: listagem}"></div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FINANÇAS -->
+<section id="financas">
+
+    <h2>Painel Financeiro</h2>
+
+    <label>Item do Estoque</label>
+    <select id="itemEstoque" onchange="preencherValorAutomatico()">
+        <option value="Outros">Outros</option>
+    </select>
+
+    <label>Nome</label>
+    <input type="text" id="nomeFinanceiro">
+
+    <label>Quantidade</label>
+    <input type="number" id="quantidadeEstoque" placeholder="Quantidade" min="1">
+
+    <label>Descrição</label>
+    <input type="text" id="descricao" placeholder="Descrição">
+
+    <label>Valor</label>
+    <input type="number" id="valorFinanceiro">
+
+    <label>Tipo</label>
+    <select id="tipoFinanceiro">
+        <option value="entrada">Entrada</option>
+        <option value="saida">Saída</option>
+    </select>
+
+    <button onclick="adicionar()">Adicionar</button>
+
+    <h3>Entradas: <span id="totalEntradas">R$ 0</span></h3>
+    <h3>Saídas: <span id="totalSaidas">R$ 0</span></h3>
+
+    <canvas id="graficoFinanceiro" height="120"></canvas>
+
+    <ul id="lista"></ul>
+
+</section>
+
+<footer>
+    <p>Copyright 2026 © Todos os direitos reservados.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/financas.js"></script>
+</body>
+</html>

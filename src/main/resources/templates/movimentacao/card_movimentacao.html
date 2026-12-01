@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#241d26">
+    <title>Movimentações | IANES AAPM</title>
+    <link rel="icon" th:href="@{/favicon-senai.png}" href="/favicon-senai.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/home-layout-v7.css}" href="/home-layout-v7.css">
+    <link rel="stylesheet" th:href="@{/gestao-layout-v7.css}" href="/gestao-layout-v7.css">
+    <link rel="stylesheet" th:href="@{/movimentacao-v8.css}" href="/movimentacao-v8.css">
+    <script th:src="@{/js/movimentacoes-v8.js}" src="/js/movimentacoes-v8.js" defer></script>
+<link rel="stylesheet" th:href="@{/financeiro.css}">
+</head>
+<body class="management-page movimentacao-page">
+<header class="app-header">
+    <div class="header-inner">
+        <a class="brand-link" th:href="@{/Home/home}" href="/Home/home" aria-label="IANES AAPM - Página inicial">
+            <span class="brand-logo"><img th:src="@{/img/logo.png}" src="/img/logo.png" alt="SENAI" width="104" height="27"></span>
+            <span class="brand-words">IANES <strong>AAPM</strong><small>GESTÃO ESCOLAR</small></span>
+        </a>
+        <nav class="main-nav" aria-label="Navegação principal">
+            <a th:href="@{/Home/home}" href="/Home/home">Visão geral</a>
+            <a th:href="@{/pessoa/cadastro}" href="/pessoa/cadastro">Pessoas</a>
+            <a th:href="@{/produto/cadastro}" href="/produto/cadastro">Produtos</a>
+            <a class="active" aria-current="page" th:href="@{/movimentacao/cadastro}" href="/movimentacao/cadastro">Movimentações</a>
+        </nav>
+        <a class="logout-link" th:href="@{/}" href="/">Sair <span aria-hidden="true">↗</span></a>
+    </div>
+</header>
+<main class="app-main members-main">
+    <div class="page-path"><span class="path-dot"></span> ÁREA ADMINISTRATIVA <span class="path-slash">/</span> MOVIMENTAÇÕES</div>
+    <section class="page-title-panel" aria-labelledby="title-movimentacoes">
+        <div class="page-title-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 8h18M3 12h18M4 5h16v14H4z"/><path d="M7 16h4"/></svg>
+        </div>
+        <div class="page-title-copy">
+            <span class="eyebrow section-eyebrow">VENDAS & CONTROLE</span>
+            <h1 id="title-movimentacoes">Movimentações da AAPM<span class="red-dot">.</span></h1>
+            <p>Registre compras realizadas pelos membros e acompanhe o histórico e o estoque.</p>
+        </div>
+        <span class="page-title-pill">MÓDULO 03 <span aria-hidden="true">↗</span></span>
+    </section>
+
+    <div class="movement-stats" aria-label="Resumo das vendas registradas">
+        <div class="movement-stat"><span class="stat-kicker">VENDAS REGISTRADAS</span><strong th:text="${totalVendas}">0</strong><span class="stat-description">Compras no histórico</span></div>
+        <div class="movement-stat"><span class="stat-kicker">ITENS VENDIDOS</span><strong th:text="${itensVendidos}">0</strong><span class="stat-description">Unidades comercializadas</span></div>
+        <div class="movement-stat stat-revenue"><span class="stat-kicker">VALOR TOTAL EM VENDAS</span><strong>R$ <span th:text="${#numbers.formatDecimal(valorVendido, 1, 'POINT', 2, 'COMMA')}">0,00</span></strong><span class="stat-description">Soma dos registros realizados</span></div>
+    </div>
+
+    <div th:if="${mensagem}" class="notice notice-success" role="status"><span aria-hidden="true">✓</span><span th:text="${mensagem}">Compra registrada com sucesso.</span></div>
+    <div th:if="${erro}" class="notice notice-error" role="alert"><span aria-hidden="true">!</span><span th:text="${erro}">Não foi possível salvar a compra.</span></div>
+
+    <div class="movement-layout">
+        <section class="panel form-card movement-form-panel" aria-labelledby="form-venda-title">
+            <div class="panel-heading"><span class="panel-icon">+</span><div>
+                <span class="panel-label">REGISTRO DE COMPRA</span>
+                <h2 id="form-venda-title">Nova movimentação</h2>
+                <p>Utilize os cadastros existentes no banco de dados.</p>
+            </div></div>
+            <form id="form-movimentacao" th:action="@{/movimentacao/salvar}" action="/movimentacao/salvar" method="post">
+                <div class="form-field">
+                    <label for="pessoaId">Quem comprou? <span>*</span></label>
+                    <select name="pessoaId" id="pessoaId" required>
+                        <option value="">Selecione uma pessoa cadastrada</option>
+                        <option th:each="p : ${pessoas}" th:value="${p.id}"
+                                th:text="|${p.nome} · ${p.tipo == T(com.ianes.ianes.enums.EnumTipo).ALUNO ? 'Aluno' : (p.tipo == T(com.ianes.ianes.enums.EnumTipo).PROFESSOR ? 'Professor' : 'Funcionário')}|"
+                                th:attr="data-categoria=${p.tipo}">Rafael · Aluno</option>
+                    </select>
+                    <small class="field-help">A lista é carregada da tabela de pessoas.</small>
+                </div>
+                <div class="form-field">
+                    <label for="produtoId">Produto comprado <span>*</span></label>
+                    <select name="produtoId" id="produtoId" required>
+                        <option value="">Selecione um produto do estoque</option>
+                        <option th:each="pr : ${produtos}" th:value="${pr.id}"
+                                th:text="|${pr.descricao} · ${pr.quantidade} em estoque|"
+                                th:disabled="${pr.quantidade == null or pr.quantidade lt 1}"
+                                th:attr="data-preco=${pr.valor}, data-estoque=${pr.quantidade}">Camisa · 10 em estoque</option>
+                    </select>
+                    <small class="field-help">A quantidade e o preço vêm do cadastro de produtos.</small>
+                </div>
+                <div class="form-field">
+                    <label for="quantidade">Quantidade <span>*</span></label>
+                    <input type="number" id="quantidade" name="quantidade" value="1" min="1" step="1" required inputmode="numeric">
+                </div>
+                <div class="purchase-info" id="purchaseInfo" aria-live="polite">
+                    <div><span>Preço unitário</span><strong id="precoUnitario">R$ 0,00</strong></div>
+                    <div><span>Estoque disponível</span><strong id="estoqueDisponivel">Selecione um produto</strong></div>
+                    <div class="purchase-total"><span>Total da compra</span><strong id="valorTotal">R$ 0,00</strong></div>
+                </div>
+                <div class="purchase-preview" id="resumoCompra" aria-live="polite">
+                    <span class="preview-caption">PRÉVIA DO REGISTRO</span>
+                    <p id="textoResumo">Selecione a pessoa e o produto para visualizar o registro.</p>
+                </div>
+                <div class="form-warning" id="erroFormulario" role="alert" hidden></div>
+                <button class="primary-button" type="submit" id="botaoRegistrar" th:disabled="${#lists.isEmpty(pessoas) or #lists.isEmpty(produtos)}">Registrar compra <span aria-hidden="true">↗</span></button>
+                <p class="form-hint">O total é calculado no servidor. O estoque será reduzido após salvar.</p>
+                <p class="form-hint" th:if="${#lists.isEmpty(pessoas)}">Cadastre uma pessoa em <a th:href="@{/pessoa/cadastro}" href="/pessoa/cadastro">Pessoas</a> para começar.</p>
+                <p class="form-hint" th:if="${#lists.isEmpty(produtos)}">Cadastre um produto em <a th:href="@{/produto/cadastro}" href="/produto/cadastro">Produtos</a> para começar.</p>
+            </form>
+        </section>
+
+        <section class="panel list-card movement-history" aria-labelledby="historico-title">
+            <div class="list-card-heading"><div><span class="panel-label">HISTÓRICO DE COMPRAS</span><h2 id="historico-title">Compras registradas</h2><p>Confira quem comprou, o produto, a data e o valor da venda.</p></div>
+                <span class="total-count" th:text="|${totalVendas} registro(s)|">0 registro(s)</span>
+            </div>
+            <div class="search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+                <label class="sr-only" for="pesquisarVendas">Buscar no histórico</label>
+                <input id="pesquisarVendas" type="search" placeholder="Buscar por pessoa ou produto..."></div>
+            <div class="movement-table-wrap">
+                <table class="movement-table">
+                    <thead><tr><th scope="col">DATA</th><th scope="col">MEMBRO</th><th scope="col">PRODUTO</th><th scope="col">QTD.</th><th scope="col">VALOR TOTAL</th><th scope="col">AÇÕES</th></tr></thead>
+                    <tbody id="corpoHistorico">
+                    <tr class="history-row" th:each="m : ${movimentacoes}">
+                        <td class="history-date" th:text="${#temporals.format(m.data, 'dd/MM/yyyy')}">10/11/2026</td>
+                        <td><strong class="history-name" th:text="${m.pessoa.nome}">Rafael</strong>
+                            <span class="type-badge" th:classappend="${m.pessoa.tipo == T(com.ianes.ianes.enums.EnumTipo).ALUNO ? ' type-aluno' : (m.pessoa.tipo == T(com.ianes.ianes.enums.EnumTipo).PROFESSOR ? ' type-professor' : ' type-funcionario')}"
+                                  th:text="${m.pessoa.tipo == T(com.ianes.ianes.enums.EnumTipo).ALUNO ? 'Aluno' : (m.pessoa.tipo == T(com.ianes.ianes.enums.EnumTipo).PROFESSOR ? 'Professor' : 'Funcionário')}">Aluno</span></td>
+                        <td class="history-product" th:text="${m.produto.descricao}">Camisa AAPM</td>
+                        <td class="history-quantity" th:text="${m.quantidade}">1</td>
+                        <td class="history-amount">R$ <span th:text="${#numbers.formatDecimal(m.valorTotal, 1, 'POINT', 2, 'COMMA')}">50,00</span></td>
+                        <td><form class="delete-form" th:action="@{/movimentacao/excluir/{id}(id=${m.id})}" method="post" onsubmit="return confirm('Excluir esta compra? A quantidade será devolvida ao estoque e o registro será removido do histórico.');"><button type="submit" class="delete-link">Excluir</button></form></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(movimentacoes)}" class="empty-history">
+                        <td colspan="6"><div class="table-empty"><span class="table-empty-icon" aria-hidden="true">▦</span><strong>Nenhuma compra registrada</strong><p>Quando um membro comprar um produto, a movimentação aparecerá aqui.</p></div></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p id="semVendas" class="search-empty" hidden>Nenhuma compra encontrada com essa busca.</p>
+            <div class="list-footer"><span>HISTÓRICO DE VENDAS · IANES AAPM</span><span>INTEGRADO AO ESTOQUE</span></div>
+        </section>
+    </div>
+<div th:replace="~{fragments/financeiro :: painel}"></div>
+<section class="financeiro-painel"><h2>Saídas financeiras · reposições</h2><div class="financeiro-scroll"><table><thead><tr><th>Data</th><th>Produto</th><th>Quantidade</th><th>Custo unitário</th><th>Despesa total</th></tr></thead><tbody><tr th:each="r : ${reposicoes}"><td th:text="${#temporals.format(r.data,'dd/MM/yyyy')}"></td><td th:text="${r.produto.descricao}"></td><td th:text="${r.quantidade}"></td><td th:text="${'R$ '+#numbers.formatDecimal(r.custoUnitario,1,'POINT',2,'COMMA')}"></td><td th:text="${'R$ '+#numbers.formatDecimal(r.total,1,'POINT',2,'COMMA')}"></td></tr><tr th:if="${#lists.isEmpty(reposicoes)}"><td colspan="5">Nenhuma reposição registrada.</td></tr></tbody></table></div></section></main>
+<footer class="site-footer" aria-label="Rodapé institucional">
+    <div class="footer-identity"><strong>IANES AAPM</strong><span>© 2026 · Todos os direitos reservados.</span></div>
+    <p class="footer-message">Gestão responsável, organização e compromisso com a comunidade escolar.</p>
+</footer>
+</body>
+</html>

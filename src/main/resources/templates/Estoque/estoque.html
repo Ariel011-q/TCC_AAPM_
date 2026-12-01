@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Estoque</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/estoque.css">
+    <link rel="icon" href="/favicon-senai.png" type="image/png">
+</head>
+<body>
+<div class="lista-box">
+    <div th:replace="~{fragments/menu :: menu}"></div>
+</div>
+
+
+<div class="container">
+
+    <!-- FORM -->
+    <div class="box">
+        <h2>Registrar Estoque</h2>
+
+        <label>Item</label>
+        <input type="text" id="item">
+
+        <label>Quantidade</label>
+        <input type="number" id="quantidade">
+
+        <label>Localização</label>
+        <input type="text" id="localizacao">
+
+        <label>Valor</label>
+        <input type="text" id="Valor">
+
+        <label>Foto (Opcional)</label>
+        <input type="file" id="foto" accept="image/*">
+
+
+
+        <div style="margin-top: 20px;">
+            <button type="submit" class="btn btn-success">Salvar</button>
+
+        </div>
+    </div>
+
+    <!-- LISTA -->
+    <div class="lista-box">
+        <h2>Itens em Estoque</h2>
+        <ul id="listaEstoque"></ul>
+    </div>
+</div>
+<ul id="listaEstoque"></ul>
+
+<div id="paginacao"></div><br>
+
+<footer>
+    <p>Copyright 2026 © Todos os direitos reservados.</p>
+</footer>
+
+<script src="estoque.js"></script>
+</body>
+</html>

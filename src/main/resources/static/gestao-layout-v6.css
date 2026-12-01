@@ -1,0 +1,116 @@
+/* IANES AAPM | Estilo dos módulos Pessoas e Produtos */
+.management-page {
+    --page: #eeeaf0;
+    background: radial-gradient(ellipse 800px 460px at 5% 13%, #e5dbe2 0, transparent 73%),
+                radial-gradient(ellipse 680px 560px at 94% 72%, #f7e7e8 0, transparent 70%), #eeeaf0;
+}
+.management-page .app-header {
+    background: #fdfbfc;
+    box-shadow: 0 5px 26px rgba(51, 26, 40, .045);
+}
+.management-page .app-main { padding-top: 33px; }
+.management-page .page-path { color: #716471; }
+.management-page .page-title-panel {
+    border: 1px solid #473546;
+    background: linear-gradient(115deg,#241e2a 0%,#3d283b 61%,#6a3441 130%);
+    color: #fff;
+    box-shadow: 0 20px 42px rgba(47,28,43,.15);
+    padding: 31px 37px;
+    overflow: hidden;
+}
+.management-page .page-title-panel::before { left:auto; right:0; top:0; bottom:0; width:200px; background:repeating-linear-gradient(135deg,transparent 0,transparent 15px,#ffffff09 16px,#ffffff09 17px); border-radius:0; }
+.management-page .page-title-icon {
+    background: #ffffff18; border: 1px solid #ffffff28; color: #ffb2b7;
+}
+.management-page .page-title-copy .section-eyebrow { color: #ffadb7; }
+.management-page .page-title-copy p { color:#e0d0dd; }
+.management-page .page-title-pill { position: relative; z-index:1; border-color:#ffffff38; background:#ffffff12; color:#f3dfeb; }
+.management-page .page-title-pill span { color:#ffb0b9; }
+.management-page .category-legend {
+    display: flex; flex-wrap:wrap; gap:10px; align-items:center;
+    margin: 17px 0 5px; padding: 0 2px;
+}
+.management-page .legend-title { margin-right: 7px; color:#80717e; font-size: 10px; font-weight: 800; letter-spacing:1.1px; }
+.management-page .legend-chip { display:inline-flex; gap:7px; align-items:center; padding: 8px 12px; background:#ffffffab; border: 1px solid #e3d9e0; border-radius: 9px; font-size:11px; font-weight:800; color:#625660; }
+.management-page .legend-chip i { width:8px;height:8px;border-radius:50%; background:#4ca89d; }
+.management-page .legend-professor i { background: #9573db; }
+.management-page .legend-funcionario i { background: #df9b44; }
+.management-page .stock-ok i { background: #4ca889; }
+.management-page .stock-low i { background: #d99a3a; }
+.management-page .stock-empty i { background: #d66172; }
+.management-page .people-layout { margin-top:22px; gap:21px; }
+.management-page .panel { border-color:#dacdd8; box-shadow:0 14px 40px rgba(50, 30, 48,.065); }
+.management-page .form-card { background:#faf6f9; overflow:hidden; }
+.management-page .form-card .panel-heading {
+    margin:-28px -28px 28px; padding:26px 28px;
+    background:linear-gradient(115deg,#392b3e,#4b303f 90%);
+    border-bottom:1px solid #ffffff24; color:#fff;
+}
+.management-page .form-card .panel-icon { color:#fff; background:#e64c5e; border:1px solid #ffffff33; }
+.management-page .form-card .panel-label { color:#f8b2bc; }
+.management-page .form-card .panel-heading p { color:#d2bdca; }
+.management-page .form-card .form-field { gap:9px; margin-bottom:18px; }
+.management-page .form-card .form-field label { font-size:12px;color:#554552; }
+.management-page .form-card .form-field input,
+.management-page .form-card .form-field select { background:#fff; border-color:#dcd0da; min-height:47px; }
+.management-page .form-card .form-field input:focus,
+.management-page .form-card .form-field select:focus { border-color:#b94458; box-shadow: 0 0 0 4px #d9233215; }
+.management-page .form-card .primary-button { padding:15px 18px; }
+.management-page .cancel-edit {
+    display: flex; align-items:center;justify-content:center; margin-top:10px;
+    padding:12px;border:1px solid #d8cbd6;border-radius:10px;
+    background:#fff; color:#6d5164; font-size:12px;font-weight:800;
+}
+.management-page .cancel-edit:hover { background:#f6edf1; }
+.management-page .list-card { background:#fbf9fb; }
+.management-page .list-card-heading {
+    background:linear-gradient(111deg,#faf1f5,#f8f2f5);border-bottom:1px solid #e2d7df;
+    padding:26px 27px 22px;
+}
+.management-page .list-card-heading h2 {color:#2d2330;font-size:19px;}
+.management-page .list-card-heading .panel-label {color:#be344c;}
+.management-page .total-count {background:#392b3e;color:#fff;border-color:#392b3e;}
+.management-page .search-wrap {background:#fff;border-color:#dcd1d9;margin-top:20px;}
+.management-page .people-table thead {background:#ece5ec;}
+.management-page .people-table th {color:#665667;border-color:#e0d5df;}
+.management-page .people-table tbody tr.person-row:nth-child(even) {background:#f6f1f6;}
+.management-page .people-table tbody tr.person-row:hover {background:#fbedf1;}
+.management-page .people-table tbody tr.selected-row {background:#fff1df!important; box-shadow:inset 4px 0 #d9a154;}
+.management-page .people-table td { border-bottom-color:#e9e0e7; }
+.management-page .person-name { color:#2f2331; }
+.management-page .person-email {color:#81717e;}
+.management-page .cell-muted {color:#6b5b69;}
+.management-page .type-badge { font-size:10px; padding:7px 11px;border:1px solid transparent; border-radius:8px; letter-spacing:.25px; }
+.management-page .type-aluno {background:#dcf7f2;color:#137e76;border-color:#afe9dc;}
+.management-page .type-professor {background:#eee6fb;color:#6c48b1;border-color:#d8c5f4;}
+.management-page .type-funcionario {background:#fff0d9;color:#a96713;border-color:#f3d7a8;}
+.management-page .type-desconhecido {background:#ece8ee;color:#776c7c;border-color:#ddd4e0;}
+.management-page .table-actions { display:flex; gap:7px; align-items:center; justify-content:flex-end; }
+.management-page .edit-link, .management-page .delete-link {
+    display:inline-flex;align-items:center;justify-content:center;min-height:34px;
+    padding:7px 11px;border-radius:8px; font-size:11px; font-weight:800; white-space:nowrap;
+}
+.management-page .edit-link { color:#51366b;background:#eee5fa;border:1px solid #decdf0; }
+.management-page .edit-link:hover { background:#e2d4f6; }
+.management-page .delete-link {color:#b52d41;background:#fff0f2;border:1px solid #f4cfd5;}
+.management-page .delete-link:hover {background:#fce0e5;}
+.management-page .delete-form {margin:0;display:inline-flex;}
+.management-page .list-footer {background:#f6f0f5;border-top:1px solid #e6dce4;color:#978495;}
+.management-page .stock-badge {display:inline-flex;min-width:36px;align-items:center;justify-content:center;padding:7px 9px;font-size:11px;font-weight:800;border:1px solid transparent;border-radius:8px;}
+.management-page .stock-ready {background:#e1f5ea;color:#227c50;border-color:#bce5cc;}
+.management-page .stock-warning {background:#fff0d9;color:#966119;border-color:#f4d8ad;}
+.management-page .stock-zero {background:#ffe7eb;color:#b52e42;border-color:#f7cbd3;}
+.management-page .cell-price {font-weight:800;color:#44334b;}
+/* O rodape segue a identidade vermelho-vinho definida no layout compartilhado. */
+@media(max-width:920px) { .management-page .people-layout {grid-template-columns:1fr;} }
+@media(max-width:600px) {
+    .management-page .page-title-panel {padding:24px 19px; gap:13px;}
+    .management-page .page-title-icon { width:50px;height:50px;flex-shrink:0; }
+    .management-page .page-title-icon svg {width:27px;height:27px;}
+    .management-page .page-title-copy h1 {font-size:23px;letter-spacing:-1px;}
+    .management-page .legend-title {width:100%;}
+    .management-page .category-legend {margin-top:14px;}
+    .management-page .people-table th:first-child, .management-page .people-table td:first-child {padding-left:17px;}
+    .management-page .people-table th:last-child, .management-page .people-table td:last-child {padding-right:17px;}
+    .management-page .form-card .panel-heading {margin:-21px -21px 23px;padding:22px 20px;}
+}
